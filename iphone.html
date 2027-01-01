@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Actualizar Satella</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font:17px/1.45 -apple-system,system-ui,sans-serif}
+main{width:min(340px,86vw);text-align:center;padding:24px 0}
+h1{font-size:28px;margin:0 0 8px}
+p{color:#a6a6aa;margin:0 0 24px}
+a{display:block;padding:15px;margin:12px 0;border-radius:28px;font-weight:600;text-decoration:none;background:#1c1c1f;color:#fff}
+a.first{background:#fff;color:#000}
+small{display:block;color:#a6a6aa;margin-top:24px}
+</style>
+<main>
+<h1>Actualizar Satella</h1>
+<p id="p">Elige la app con la que la instalaste.</p>
+<a id="lc" class="first">Actualizar con LiveContainer</a>
+<a id="ss">Actualizar con SideStore</a>
+<a id="ipa">Descargar el archivo</a>
+<small id="s">Cuando te pregunte, elige reemplazar la Satella que ya tienes. As&iacute; conservas tus playlists.</small>
+</main>
+<script>
+var ipa="https://github.com/StarRGG01/satella/releases/latest/download/Satella-iPhone.ipa",q="://install?url="+encodeURIComponent(ipa);
+lc.href="livecontainer"+q; ss.href="sidestore"+q; document.getElementById("ipa").href=ipa;
+if(location.hash=="#lc"){p.textContent="Pulsa Abrir cuando el iPhone te lo pregunte.";ss.style.display="none";setTimeout(function(){location.href=lc.href},700)}
+</script>
+</html>

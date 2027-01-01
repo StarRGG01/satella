@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Añádeme en Satella">
+<meta property="og:description" content="Mira qué escucho y hagamos playlists juntos.">
+<title>Añádeme en Satella</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font:17px/1.45 -apple-system,system-ui,sans-serif}
+main{width:min(340px,86vw);text-align:center;padding:24px 0}
+h1{font-size:28px;margin:0 0 8px}
+p{color:#a6a6aa;margin:0 0 20px}
+b{display:block;font-size:28px;letter-spacing:1px;margin:0 0 24px;user-select:all}
+a{display:block;padding:15px;margin:12px 0;border-radius:28px;font-weight:600;text-decoration:none;background:#1c1c1f;color:#fff}
+a.first{background:#fff;color:#000}
+small{display:block;color:#a6a6aa;margin-top:24px}
+[hidden]{display:none}
+</style>
+<main>
+<h1>Añádeme en Satella</h1>
+<p id="info">Abre este enlace en el móvil donde tienes Satella.</p>
+<b id="code"></b>
+<a id="open" class="first" hidden>Abrir en Satella</a>
+<a id="live" hidden>Abrir con LiveContainer</a>
+<a id="get" href="https://starrgg01.github.io/satella/">Aún no tengo Satella</a>
+<small id="help">Si no se abre, entra en Satella &gt; Perfil &gt; Amigos y escribe el código.</small>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},c=location.hash.slice(1).toUpperCase(),ua=navigator.userAgent;
+if(/^[A-Z]{3,6}-[A-Z2-9]{5}$/.test(c)){
+  $("code").textContent=c;
+  var app="satella://amigo/"+c;
+  if(/Android/i.test(ua)){
+    $("open").href="intent://amigo/"+c+"#Intent;scheme=satella;package=app.satella;S.browser_fallback_url="+encodeURIComponent($("get").href)+";end";
+    $("open").hidden=false;$("info").textContent="Pulsa para enviarme la solicitud.";
+  }else if(/iPhone|iPad/i.test(ua)){
+    $("live").href="livecontainer://livecontainer-launch?bundle-name=app.satella.iphone.app&open-url="+encodeURIComponent(btoa(app));
+    $("open").href=app;$("open").hidden=$("live").hidden=false;$("info").textContent="Elige cómo tienes instalada Satella.";
+  }
+}else{$("info").textContent="A este enlace le falta el código. Pide que te lo envíen otra vez.";$("help").hidden=true}
+</script>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Un reproductor de música en blanco y negro, con estrellas que se mueven con cada canción.">
+<meta property="og:title" content="Satella">
+<meta property="og:description" content="Un reproductor de música con estrellas que se mueven con cada canción.">
+<meta property="og:image" content="https://starrgg01.github.io/satella/luna.jpg">
+<link rel="icon" href="logo.png">
+<title>Satella</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:#fff;font:17px/1.5 "Segoe UI",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#cielo{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{max-width:1060px;margin:0 auto;padding:0 24px 72px}
+header{min-height:min(92vh,820px);display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:48px 0}
+h1{font-size:clamp(56px,9vw,96px);line-height:1;margin:0 0 20px;letter-spacing:-.03em;font-weight:700}
+h2{font-size:30px;margin:0 0 20px;letter-spacing:-.01em}
+.lema{font-size:20px;color:#c9c9ce;margin:0 0 30px;max-width:24em;text-wrap:pretty}
+a{color:#fff}
+.boton{display:inline-block;padding:15px 28px;border-radius:30px;background:#fff;color:#000;font-weight:600;text-decoration:none}
+.boton.dos{background:#1c1c1f;color:#fff}
+.boton:hover{background:#dcdce0}
+.boton.dos:hover{background:#2b2b30}
+a:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.fila{display:flex;flex-wrap:wrap;gap:12px}
+small{color:#a6a6aa;font-size:14px}
+.cancion{justify-self:center;width:min(380px,100%);text-align:center}
+.cancion img{width:100%;height:auto;border-radius:22px;display:block}
+.cancion b{display:block;font-size:22px;margin-top:20px}
+.barra{height:4px;border-radius:2px;background:#333;margin:18px 0 0;overflow:hidden}
+.barra i{display:block;height:100%;width:100%;background:#fff;transform-origin:left;animation:suena 40s linear infinite}
+@keyframes suena{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+section{padding:40px 0}
+.aparato{border-top:1px solid #2a2a2e}
+.aparato:last-child{border-bottom:1px solid #2a2a2e}
+.aparato>div{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
+.aparato h3{margin:0;font-size:21px}
+.aparato p{margin:2px 0 0;color:#a6a6aa;font-size:15px}
+details{padding:0 0 22px}
+summary{cursor:pointer;color:#c9c9ce;width:max-content;padding:4px 0}
+ol{margin:12px 0 0;padding-left:22px;color:#c9c9ce;max-width:62ch}
+li{margin:7px 0}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;margin:0}
+dt{font-weight:600;font-size:19px}
+dd{margin:4px 0 0;color:#b4b4b9;max-width:40ch}
+footer{color:#a6a6aa;font-size:15px;padding-top:24px}
+footer p{margin:0 0 10px;max-width:62ch}
+@media(max-width:760px){header{grid-template-columns:1fr;gap:44px;padding:64px 0 40px}.cancion{width:min(300px,82vw)}dl{grid-template-columns:1fr}.aparato>div{align-items:flex-start;flex-direction:column;gap:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barra i{animation:none;transform:scaleX(.4)}}
+</style>
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+<main>
+<header>
+  <div>
+    <h1>Satella</h1>
+    <p class="lema">Un reproductor de música en blanco y negro, con un cielo de estrellas que se mueve con cada canción.</p>
+    <div class="fila">
+      <a class="boton" id="mio" href="#descargas">Descargar</a>
+      <a class="boton dos" id="todos" href="#descargas" hidden>Otros aparatos</a>
+    </div>
+    <p><small id="nota">Gratis y sin anuncios.</small></p>
+  </div>
+  <div class="cancion">
+    <img src="luna.jpg" alt="Dibujo de un conejo con un botón por ojo, delante de una luna morada" width="380" height="380">
+    <b>Luna de botón</b>
+    <small>Canción de ejemplo</small>
+    <div class="barra"><i></i></div>
+  </div>
+</header>
+
+<section id="descargas">
+  <h2>Descargas</h2>
+  <div class="aparato">
+    <div><span><h3>Windows</h3><p>Windows 10 u 11</p></span><a class="boton" href="https://github.com/StarRGG01/satella/releases/latest/download/Satella-Windows.exe">Descargar para Windows</a></div>
+    <details><summary>Cómo se instala</summary><ol>
+      <li>Guarda el archivo en una carpeta tuya, por ejemplo Documentos.</li>
+      <li>Ábrelo. Si Windows avisa de que no conoce la app, es porque es un proyecto casero: pulsa «Más información» y «Ejecutar de todas formas».</li>
+      <li>Cuando haya una versión nueva saldrá un aviso. Pulsa «Reiniciar».</li>
+    </ol></details>
+  </div>
+  <div class="aparato">
+    <div><span><h3>Android</h3><p>Android 8 o posterior</p></span><a class="boton" href="https://github.com/StarRGG01/satella/releases/latest/download/Satella-Android.apk">Descargar para Android</a></div>
+    <details><summary>Cómo se instala</summary><ol>
+      <li>Abre el archivo en el móvil y acepta el permiso para instalarlo.</li>
+      <li>Entra en Perfil, toca la rueda y pulsa «Activar actualizaciones». Solo se hace una vez.</li>
+    </ol></details>
+  </div>
+  <div class="aparato">
+    <div><span><h3>iPhone</h3><p>iOS 16 o posterior, con LiveContainer o SideStore</p></span><a class="boton" href="iphone.html">Instalar en iPhone</a></div>
+    <details><summary>Cómo se instala</summary><ol>
+      <li>Necesitas <a href="https://livecontainer.github.io/docs/installation">LiveContainer</a> o SideStore instalado y funcionando.</li>
+      <li>Pulsa el botón desde el iPhone y elige con cuál la instalas.</li>
+      <li>Si ya tenías Satella, elige reemplazarla: así conservas tus playlists.</li>
+    </ol></details>
+  </div>
+  <div class="aparato">
+    <div><span><h3>Mac</h3><p>macOS 11 o posterior</p></span><a class="boton" href="https://github.com/StarRGG01/satella/releases/latest/download/Satella-Mac.zip">Descargar para Mac</a></div>
+    <details><summary>Cómo se instala</summary><ol>
+      <li>Abre el zip y arrastra Satella a la carpeta Aplicaciones.</li>
+      <li>Ábrela. El Mac avisará de que no puede comprobarla: cierra el aviso.</li>
+      <li>Entra en Ajustes del Sistema, Privacidad y seguridad, baja del todo y pulsa «Abrir igualmente».</li>
+    </ol></details>
+  </div>
+</section>
+
+<section>
+  <h2>Qué puedes hacer</h2>
+  <dl>
+    <div><dt>Ver tu música</dt><dd>Las estrellas brillan y se mueven con los graves, los medios y los agudos.</dd></div>
+    <div><dt>Cantar</dt><dd>Abre la letra y síguela frase a frase mientras suena.</dd></div>
+    <div><dt>Buscar en más sitios</dt><dd>Encuentra también canciones de SoundCloud, o pega el enlace de una.</dd></div>
+    <div><dt>Subir tus canciones</dt><dd>Si haces música, puedes tener tu propia página y brillar una semana en la portada.</dd></div>
+    <div><dt>Compartirla</dt><dd>Mira qué escuchan tus amigos, haced playlists juntos y dejad comentarios.</dd></div>
+    <div><dt>Llevarla contigo</dt><dd>Con una cuenta, tus playlists y favoritas están en el móvil y en el ordenador.</dd></div>
+    <div><dt>Escuchar sin conexión</dt><dd>Descarga una canción y la tendrás durante un mes.</dd></div>
+    <div><dt>Celebrar</dt><dd>Halloween, Navidad y Fin de Año cambian el cielo y esconden sorpresas.</dd></div>
+  </dl>
+</section>
+
+<footer>
+  <p>Satella es un proyecto casero y puede tener fallos. Instala siempre la versión nueva encima, sin borrar la anterior, para no perder tus playlists.</p>
+  <p>Hecha por <a href="https://x.com/StarRGG_02">@StarRGG_02</a></p>
+</footer>
+</main>
+<script>
+(function(){
+  var ua=navigator.userAgent,d="https://github.com/StarRGG01/satella/releases/latest/download/",b=document.getElementById("mio"),o=null;
+  if(/Android/i.test(ua))o=["Android",d+"Satella-Android.apk"];
+  else if(/iPhone|iPad/i.test(ua))o=["iPhone","iphone.html"];
+  else if(/Windows/i.test(ua))o=["Windows",d+"Satella-Windows.exe"];
+  else if(/Macintosh/i.test(ua))o=["Mac",d+"Satella-Mac.zip"];
+  if(o){b.textContent=(o[0]=="iPhone"?"Instalar en ":"Descargar para ")+o[0];b.href=o[1];document.getElementById("todos").hidden=false}
+
+  var c=document.getElementById("cielo"),x=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches,s=[],w,h,run=0;
+  function size(){
+    var r=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0);
+    var n=Math.min(170,Math.round(w*h/7500));s=[];
+    for(var i=0;i<n;i++)s.push({x:Math.random()*w,y:Math.random()*h,z:Math.random(),p:Math.random()*6.28,k:Math.random()<.14});
+    draw(0);
+  }
+  function draw(t){
+    x.clearRect(0,0,w,h);
+    var beat=still?0:Math.pow(Math.max(0,Math.sin(t/480)),6);
+    for(var i=0;i<s.length;i++){
+      var a=s[i],y=((a.y-t*(.002+a.z*.006)-scrollY*a.z*.12)%h+h)%h,l=.22+.5*a.z*(.6+.4*Math.sin(t/900+a.p)),r=.5+a.z*.9;
+      x.globalAlpha=Math.min(1,l+(a.k?beat*.35:0));x.fillStyle="#fff";
+      if(a.k){var q=4+a.z*6+beat*5;x.beginPath();x.moveTo(a.x,y-q);x.quadraticCurveTo(a.x,y,a.x+q*.7,y);x.quadraticCurveTo(a.x,y,a.x,y+q);x.quadraticCurveTo(a.x,y,a.x-q*.7,y);x.quadraticCurveTo(a.x,y,a.x,y-q);x.fill()}
+      else{x.beginPath();x.arc(a.x,y,r,0,6.3);x.fill()}
+    }
+    x.globalAlpha=1;
+  }
+  function loop(t){draw(t);run=requestAnimationFrame(loop)}
+  function go(){cancelAnimationFrame(run);if(!still&&!document.hidden)run=requestAnimationFrame(loop)}
+  addEventListener("resize",size);document.addEventListener("visibilitychange",go);size();go();
+})();
+</script>
+</body>
+</html>
